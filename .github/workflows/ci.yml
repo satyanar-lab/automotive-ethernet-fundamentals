@@ -102,13 +102,11 @@ jobs:
         working-directory: build-coverage
         run: |
           lcov --capture --directory . --output-file coverage.info \
-               --rc geninfo_unexecuted_blocks=1 \
-               --ignore-errors mismatch,unused
+               --rc geninfo_unexecuted_blocks=1
           lcov --remove coverage.info '/usr/*' '*/tests/*' \
-               --output-file coverage.info \
-               --ignore-errors unused
+               --output-file coverage.info
           lcov --summary coverage.info
-
+  
       - name: Upload coverage report
         uses: actions/upload-artifact@v4
         with:
